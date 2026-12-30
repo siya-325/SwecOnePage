@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Centralized Design Tokens — SWEC Education & Immigration Services
+ * Brand palette derived from official SWEC logo and reference website:
+ *   - Midnight Navy: #01214a
+ *   - Deep Navy:     #053169
+ *   - Sky Cyan:      #009ee3
+ *   - Royal Blue:    #1a6ebf
+ *   - Ice Surface:   #f2f6fb
+ */
+
+@theme inline {
+  /* Semantic Color Mappings */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* SWEC Brand Color Slots */
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-royal: var(--brand-royal);
+  --color-brand-soft: var(--brand-soft);
+
+  /* Typography */
+  --font-sans: var(--font-sans-base), ui-sans-serif, system-ui, sans-serif;
+  --font-heading:
+    var(--font-heading-base), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Border Radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Container Widths */
+  --container-narrow: var(--site-container-narrow);
+  --container-default: var(--site-container-default);
+  --container-wide: var(--site-container-wide);
+  --container-max: var(--site-container-max);
+}
+
+:root {
+  /* Core surfaces & crisp slate inks */
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+
+  /* Primary = SWEC Deep Navy */
+  --primary: #053169;
+  --primary-foreground: #ffffff;
+
+  /* Secondary = Soft Ice Slate */
+  --secondary: #f2f6fb;
+  --secondary-foreground: #053169;
+
+  --muted: #f3f6f9;
+  --muted-foreground: #475569;
+
+  /* Accent = SWEC Sky Tint */
+  --accent: #e6f6fd;
+  --accent-foreground: #032b66;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #009ee3;
+
+  /* Brand Palette */
+  --brand: #009ee3;
+  --brand-foreground: #ffffff;
+  --brand-dark: #01214a;
+  --brand-navy: #053169;
+  --brand-royal: #1a6ebf;
+  --brand-soft: #f0f7fc;
+
+  /* Typography base tokens */
+  --leading-body: 1.65;
+  --leading-heading: 1.18;
+
+  /* Spacing tokens */
+  --spacing-gutter: clamp(1rem, 4vw, 2rem);
+  --spacing-section-sm: clamp(2.75rem, 5vw, 4.25rem);
+  --spacing-section: clamp(4.25rem, 7vw, 6.25rem);
+  --spacing-section-lg: clamp(5rem, 9vw, 7.5rem);
+
+  /* Border radius token */
+  --radius: 0.75rem;
+
+  /* Container width tokens */
+  --site-container-narrow: 52rem;
+  --site-container-default: 80rem;
+  --site-container-wide: 90rem;
+  --site-container-max: 100rem;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    min-height: 100svh;
+    line-height: var(--leading-body);
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    line-height: var(--leading-heading);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+@layer components {
+  .site-container {
+    width: 100%;
+    max-width: var(--site-container-default);
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .site-container-narrow {
+    width: 100%;
+    max-width: var(--site-container-narrow);
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .site-container-wide {
+    width: 100%;
+    max-width: var(--site-container-wide);
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
